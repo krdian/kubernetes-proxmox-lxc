@@ -1,0 +1,10 @@
+# ignore terraform state files
+*.tfstate
+*.tfstate.backup
+# ignore *auto.tfvars files
+*.auto.tfvars
+# ignore provider logs
+*.log
+# ignore terraform lock files
+.terraform.lock.hcl
+.terraform/
