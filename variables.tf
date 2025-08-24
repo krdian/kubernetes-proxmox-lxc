@@ -64,3 +64,11 @@ variable "private_key_path" {
   type        = string
   default     = "~/.ssh/id_rsa"
 }
+variable "bastion_host" {
+  description = "Bastion host IP or hostname"
+  type        = string
+}
+variable "bastion_user" {
+  description = "Bastion host username"
+  type        = string
+}

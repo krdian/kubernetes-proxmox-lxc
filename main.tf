@@ -56,18 +56,15 @@ resource "proxmox_lxc" "kube01" {
 
   connection {
     host = var.target_node_ip
-    #type = "ssh"
     user         = "root"
-    private_key  = file("/Users/krdian/.ssh/id_rsa")
+    private_key  = file(var.private_key_path)
     timeout      = "30m"
     agent        = false
-    bastion_host = "10.8.0.7"
-    bastion_user = "krdian"
+    bastion_host = var.bastion_host
+    bastion_user = var.bastion_user
   }
 
   ssh_public_keys = var.ssh_public_keys
-
-  #hookscript = "local:snippets/hookscript.sh"
 
   lifecycle {
     ignore_changes = [
@@ -112,11 +109,11 @@ resource "null_resource" "kubeadm_init" {
   connection {
     host         = var.target_node_ip
     user         = "root"
-    private_key  = file("/Users/krdian/.ssh/id_rsa") # @TODO: Path to your private key
+    private_key  = file(var.private_key_path)
     timeout      = "30m"
     agent        = false
-    bastion_host = "10.8.0.7"
-    bastion_user = "krdian"
+    bastion_host = var.bastion_host
+    bastion_user = var.bastion_user
   }
 
   provisioner "file" {
